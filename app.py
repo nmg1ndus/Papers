@@ -1,3 +1,4 @@
+```python
 """Vihan Paper Studio — Web App (FastAPI) for uploading rough papers and downloading school-format DOCX + JSON."""
 from __future__ import annotations
 import os, shutil, tempfile, uuid
@@ -11,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent
 JOBS_DIR = Path(tempfile.gettempdir()) / "vihan_paper_studio_jobs"
 JOBS_DIR.mkdir(parents=True, exist_ok=True)
 
-app = FastAPI(title="Vihan Paper Studio", version="2.0.0")
+app = FastAPI(title="Paper Studio", version="2.0.0")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -85,7 +86,8 @@ async def generate_paper(
         )
     except Exception as exc:  # noqa: BLE001
         shutil.rmtree(job_dir, ignore_errors=True)
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        print(f"[Paper Studio Error] {exc}", flush=True)
+        raise HTTPException(status_code=422, detail="Unable to process the uploaded file.") from exc
 
     return {
         "job_id": job_id,
@@ -125,3 +127,4 @@ if __name__ == "__main__":
     import uvicorn
     port = int(os.environ.get("PORT", "8000"))
     uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False)
+```
