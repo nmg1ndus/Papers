@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vihan Paper Studio — Question Paper Generator</title>
+  <title>Paper Studio</title>
   <style>
     :root {
       --bg: #f4f7f5;
@@ -12,10 +12,7 @@
       --muted: #5a6d62;
       --primary: #14532d;
       --primary-hover: #166534;
-      --accent: #eab308;
       --border: #dce5df;
-      --warn-bg: #fef9c3;
-      --warn-ink: #713f12;
       --err-bg: #fee2e2;
       --err-ink: #991b1b;
       --ok-bg: #dcfce7;
@@ -29,11 +26,16 @@
     .wrap { max-width: 780px; margin: 28px auto; padding: 0 16px 48px; }
     header {
       background: linear-gradient(135deg, #14532d 0%, #1e6b3a 100%);
-      color: #fff; padding: 24px 28px; border-radius: 16px;
+      color: #fff; padding: 22px 26px; border-radius: 16px;
       box-shadow: 0 10px 28px rgba(20, 83, 45, 0.16); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 14px;
     }
-    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.2px; }
-    header p { margin: 6px 0 0; opacity: 0.9; font-size: 0.92rem; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,0.16); display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.2px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
@@ -54,11 +56,24 @@
       border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--ink);
     }
     select:focus, input:focus { outline: 2px solid #86efac; border-color: var(--primary); }
+    .toggle-card {
+      padding: 11px 14px; border: 1px solid var(--border);
+      border-radius: 10px; background: #f7fbf8;
+    }
+    .toggle-label {
+      margin: 0; cursor: pointer; display: flex; align-items: flex-start;
+      gap: 10px; color: var(--ink); font-size: 0.92rem;
+    }
+    .toggle-label input {
+      width: 18px; height: 18px; margin-top: 2px;
+      accent-color: var(--primary); cursor: pointer;
+    }
+    .toggle-sub { font-weight: 400; font-size: 0.78rem; color: var(--muted); }
     details { margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: #fafdfb; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary); }
     .adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
     @media (max-width: 600px) { .adv-grid { grid-template-columns: 1fr; } }
-    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.9rem; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.9rem; color: var(--ink); font-weight: 500; }
     .btn {
       width: 100%; margin-top: 20px; padding: 13px 18px; border: none; border-radius: 12px;
       background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
@@ -71,7 +86,7 @@
     .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 14px; }
     .alert.ok { background: var(--ok-bg); color: var(--ok-ink); }
     .alert.err { background: var(--err-bg); color: var(--err-ink); }
-    .dl-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .dl-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .dl-btn {
       flex: 1; min-width: 180px; text-align: center; text-decoration: none;
       padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
@@ -80,33 +95,37 @@
     .dl-json { background: #e8f0eb; color: var(--primary); border: 1px solid #c6dacd; }
     .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .pill { background: #eef4f0; color: var(--ink); padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-    .warn-box { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 12px 16px; font-size: 0.88rem; }
-    .warn-box h4 { margin: 0 0 6px; font-size: 0.9rem; }
-    .warn-box ul { margin: 0; padding-left: 18px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Vihan Vidyapeeth — Paper Studio</h1>
-      <p>रफ़ पेपर अपलोड करें, क्लास, सब्जेक्ट, एग्जाम और सेशन चुनें — और प्रिंट-रेडी DOCX डाउनलोड करें</p>
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+      </div>
+      <h1>Paper Studio</h1>
     </header>
 
     <div class="card">
       <form id="paperForm">
         <div class="dropzone" id="dropzone">
           <input type="file" id="fileInput" name="file" accept=".docx,.pdf,.txt,.json,.png,.jpg,.jpeg,.webp" required />
-          <div style="font-size:1.05rem;font-weight:600;">रफ़ पेपर चुनें या यहाँ ड्रैग करें</div>
-          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">DOCX, PDF, JSON, TXT या फोटो (PNG/JPG)</div>
+          <div style="font-size:1.05rem;font-weight:600;">Choose a rough paper or drag &amp; drop here</div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Supports DOCX, PDF, JSON, TXT, or images (PNG/JPG)</div>
           <div class="fname" id="fileName"></div>
         </div>
 
         <div class="grid">
           <div>
-            <label for="cls">Class (क्लास)</label>
+            <label for="cls">Class</label>
             <select id="cls" name="cls" required>
-              <option value="">-- Class चुनें --</option>
+              <option value="">-- Select Class --</option>
               <option value="I">Class I</option>
               <option value="II">Class II</option>
               <option value="III">Class III</option>
@@ -123,9 +142,9 @@
           </div>
 
           <div>
-            <label for="subject">Subject (विषय)</label>
+            <label for="subject">Subject</label>
             <select id="subject" name="subject" required>
-              <option value="">-- Subject चुनें --</option>
+              <option value="">-- Select Subject --</option>
               <option value="Mathematics">Mathematics</option>
               <option value="Science">Science</option>
               <option value="English">English</option>
@@ -143,7 +162,7 @@
               <option value="Business Studies">Business Studies</option>
               <option value="Physical Education">Physical Education</option>
               <option value="IT (402)">IT (402)</option>
-              <option value="__custom__">Other (कस्टम विषय)...</option>
+              <option value="__custom__">Other (Custom Subject)...</option>
             </select>
           </div>
 
@@ -153,7 +172,7 @@
           </div>
 
           <div>
-            <label for="exam">Exam (परीक्षा)</label>
+            <label for="exam">Exam</label>
             <select id="exam" name="exam" required>
               <option value="Periodic Test I">Periodic Test I</option>
               <option value="Periodic Test II">Periodic Test II</option>
@@ -165,7 +184,7 @@
           </div>
 
           <div>
-            <label for="session">Session (सत्र)</label>
+            <label for="session">Session</label>
             <select id="session" name="session" required>
               <option value="2025-26">2025-26</option>
               <option value="2026-27" selected>2026-27</option>
@@ -176,26 +195,26 @@
         </div>
 
         <div class="grid" style="margin-top:14px;">
-          <div style="padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:#f7fbf8;">
-            <label for="add_answer_space" style="margin:0;cursor:pointer;display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:0.92rem;">
-              <input type="checkbox" id="add_answer_space" checked style="width:18px;height:18px;margin-top:2px;accent-color:var(--primary);cursor:pointer;" />
-              <span><strong>Add Answer Space</strong><br/><span style="font-weight:400;font-size:0.78rem;color:var(--muted);">लिखने वाले उत्तरों के नीचे लाइनें (Maths में ऑटो-ऑफ)</span></span>
+          <div class="toggle-card">
+            <label for="add_answer_space" class="toggle-label">
+              <input type="checkbox" id="add_answer_space" checked />
+              <span><strong>Add Answer Space</strong><br/><span class="toggle-sub">Adds ruled lines below written questions (auto-off for Maths)</span></span>
             </label>
           </div>
-          <div style="padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:#f7fbf8;">
-            <label for="show_page_number" style="margin:0;cursor:pointer;display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:0.92rem;">
-              <input type="checkbox" id="show_page_number" style="width:18px;height:18px;margin-top:2px;accent-color:var(--primary);cursor:pointer;" />
-              <span><strong>Show Page Number</strong><br/><span style="font-weight:400;font-size:0.78rem;color:var(--muted);">टिक होने पर ही पेपर में पेज नंबर (Page 1 of 2) आएगा</span></span>
+          <div class="toggle-card">
+            <label for="show_page_number" class="toggle-label">
+              <input type="checkbox" id="show_page_number" />
+              <span><strong>Show Page Number</strong><br/><span class="toggle-sub">Include footer page numbers only when checked</span></span>
             </label>
           </div>
         </div>
 
         <details>
-          <summary>Advanced Options (M.M., Time, AI Mode / API Key, Section)</summary>
+          <summary>Advanced Options (M.M., Time, Parser Mode, Section)</summary>
           <div class="adv-grid">
             <div>
               <label for="section">Section (Optional)</label>
-              <input type="text" id="section" name="section" placeholder="e.g. A, B (blank if common)" maxlength="2" />
+              <input type="text" id="section" name="section" placeholder="e.g. A, B (leave blank if common)" maxlength="2" />
             </div>
             <div>
               <label for="mm">Maximum Marks (Auto if blank)</label>
@@ -205,11 +224,10 @@
               <label for="time_str">Time Allowed (Auto if blank)</label>
               <input type="text" id="time_str" name="time_str" placeholder="e.g. 40 Minutes, 3 Hours" />
             </div>
-
             <div>
               <label for="mode">Parser Engine</label>
               <select id="mode" name="mode">
-                <option value="auto" selected>Auto (AI if API key set, else Offline)</option>
+                <option value="auto" selected>Auto (AI if configured, else Offline)</option>
                 <option value="ai">AI Mode (Gemini / Claude)</option>
                 <option value="offline">Offline Rule-based Mode</option>
               </select>
@@ -221,9 +239,9 @@
                 <option value="claude">Claude</option>
               </select>
             </div>
-            <div style="grid-column: 1 / -1;">
-              <label for="api_key">Gemini / Claude API Key (Optional — leave blank if set in server .env)</label>
-              <input type="password" id="api_key" name="api_key" placeholder="AIza... or AQ.... (never stored)" />
+            <div>
+              <label for="api_key">API Key (Optional)</label>
+              <input type="password" id="api_key" name="api_key" placeholder="Leave blank to use server key" />
             </div>
           </div>
           <label class="check-row">
@@ -239,10 +257,6 @@
         <div class="alert" id="statusAlert"></div>
         <div class="meta-pills" id="metaPills"></div>
         <div class="dl-row" id="dlRow"></div>
-        <div class="warn-box hidden" id="warnBox">
-          <h4>QA Warnings / Review Notes</h4>
-          <ul id="warnList"></ul>
-        </div>
       </div>
     </div>
   </div>
@@ -253,6 +267,10 @@
     const fn = document.getElementById('fileName');
     const subj = document.getElementById('subject');
     const customWrap = document.getElementById('customSubjWrap');
+    const clsSel = document.getElementById('cls');
+    const ansChk = document.getElementById('add_answer_space');
+    const pgChk = document.getElementById('show_page_number');
+    const juniorClasses = new Set(['I','II','III','IV','V','VI','VII']);
 
     dz.addEventListener('click', () => fi.click());
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
@@ -265,10 +283,7 @@
       }
     });
     fi.addEventListener('change', () => { fn.textContent = fi.files[0] ? fi.files[0].name : ''; });
-    const clsSel = document.getElementById('cls');
-    const ansChk = document.getElementById('add_answer_space');
-    const pgChk = document.getElementById('show_page_number');
-    const juniorClasses = new Set(['I','II','III','IV','V','VI','VII']);
+
     function syncAnswerToggle() {
       const isMath = subj.value.toLowerCase().includes('math');
       if (isMath) { ansChk.checked = false; return; }
@@ -287,8 +302,6 @@
       const alertBox = document.getElementById('statusAlert');
       const pills = document.getElementById('metaPills');
       const dlRow = document.getElementById('dlRow');
-      const warnBox = document.getElementById('warnBox');
-      const warnList = document.getElementById('warnList');
 
       btn.disabled = true;
       btn.textContent = 'Generating Paper...';
@@ -300,11 +313,11 @@
         fd.set('answer_space', ansChk.checked ? 'yes' : 'no');
         fd.set('page_number', pgChk.checked ? 'true' : 'false');
         const r = await fetch('/api/generate', { method: 'POST', body: fd });
+        if (!r.ok) throw new Error('Generation failed');
         const data = await r.json();
-        if (!r.ok) throw new Error(data.detail || 'Generation failed');
 
         alertBox.className = 'alert ok';
-        alertBox.textContent = 'पेपर तैयार है! नीचे से DOCX या JSON डाउनलोड करें।';
+        alertBox.textContent = 'Your question paper is ready to download.';
         pills.innerHTML = [
           `Class: ${data.meta.class}${data.meta.section ? ' ' + data.meta.section : ''}`,
           `Subject: ${data.display_subject}`,
@@ -312,26 +325,19 @@
           `MM: ${data.meta.mm}`,
           `Time: ${data.meta.time}`,
           `Questions: ${data.question_count}`,
-          `Engine: ${data.engine}`,
           data.pages ? `Pages: ${data.pages}` : null,
         ].filter(Boolean).map(t => `<span class="pill">${t}</span>`).join('');
 
         dlRow.innerHTML = `
-          <a class="dl-btn dl-docx" href="${data.docx_url}" download="${data.docx_name}">Download DOCX (${data.docx_name})</a>
+          <a class="dl-btn dl-docx" href="${data.docx_url}" download="${data.docx_name}">Download DOCX</a>
           <a class="dl-btn dl-json" href="${data.json_url}" download="${data.json_name}">Download JSON</a>
         `;
-
-        if (data.warnings && data.warnings.length) {
-          warnList.innerHTML = data.warnings.map(w => `<li>${w}</li>`).join('');
-          warnBox.classList.remove('hidden');
-        } else {
-          warnBox.classList.add('hidden');
-        }
         resBox.classList.add('show');
-      } catch (err) {
+      } catch (_) {
         alertBox.className = 'alert err';
-        alertBox.textContent = 'Error: ' + err.message;
-        pills.innerHTML = ''; dlRow.innerHTML = ''; warnBox.classList.add('hidden');
+        alertBox.textContent = 'Unable to generate the paper right now. Please check your file and try again.';
+        pills.innerHTML = '';
+        dlRow.innerHTML = '';
         resBox.classList.add('show');
       } finally {
         btn.disabled = false;
