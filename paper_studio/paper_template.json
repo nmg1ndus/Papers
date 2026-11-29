@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "exam": "Periodic Test III, 2026-27",
+    "class": "X",
+    "section": "",
+    "subject": "Mathematics",
+    "subject_code": "041",
+    "mm": "80",
+    "time": "3 Hours",
+    "profile": "auto"
+  },
+  "instructions": "All questions are compulsory unless an internal choice is given. Read all questions carefully and write neat, complete answers.",
+  "blocks": [
+    {
+      "t": "section",
+      "text": "SECTION A"
+    },
+    {
+      "t": "title",
+      "text": "Select the correct option:",
+      "marks": "(2 × 1 = 2)"
+    },
+    {
+      "t": "mcq",
+      "no": "1.",
+      "text": "If $$x = 3 + 2\\sqrt{2}$$, then the value of $$\\frac{1}{x}$$ is:",
+      "options": [
+        "$$3 + 2\\sqrt{2}$$",
+        "$$3 - 2\\sqrt{2}$$",
+        "$$2\\sqrt{2} - 3$$",
+        "$$1 + \\sqrt{2}$$"
+      ]
+    },
+    {
+      "t": "mcq",
+      "no": "2.",
+      "text": "What will be the output of `print(\"Computer\")` in Python?",
+      "options": [
+        "`Computer`",
+        "`\"Computer\"`",
+        "`print(Computer)`",
+        "SyntaxError"
+      ]
+    },
+    {
+      "t": "section",
+      "text": "SECTION B"
+    },
+    {
+      "t": "title",
+      "text": "Fill in the blanks:",
+      "marks": "(2 × 1 = 2)"
+    },
+    {
+      "t": "wordbank",
+      "text": "( Diwali,  national,  land,  water )"
+    },
+    {
+      "t": "q",
+      "no": "3.",
+      "text": "The chemical formula of sulphuric acid is __________.",
+      "no_space": true
+    },
+    {
+      "t": "section",
+      "text": "SECTION C"
+    },
+    {
+      "t": "title",
+      "text": "Match the following:",
+      "marks": "(3 × 1 = 3)"
+    },
+    {
+      "t": "match",
+      "left": ["Prawn", "Earthworm", "Grasshopper"],
+      "right": ["gills", "moist skin", "spiracles"]
+    },
+    {
+      "t": "section",
+      "text": "SECTION D"
+    },
+    {
+      "t": "title",
+      "text": "Answer in short:",
+      "marks": "(2 × 3 = 6)"
+    },
+    {
+      "t": "q",
+      "no": "4.",
+      "text": "A block of mass $$10\\text{ kg}$$ moves with velocity $$4\\text{ m/s}$$ and displacement $$-3\\text{ cm}$$. Calculate its kinetic energy in $$\\text{J}$$.",
+      "marks": "3",
+      "lines": 2
+    },
+    {
+      "t": "or"
+    },
+    {
+      "t": "q",
+      "no": "4.",
+      "text": "Write the balanced chemical equation for $$\\mathrm{Zn} + \\mathrm{H_2SO_4} \\rightarrow \\mathrm{ZnSO_4} + \\mathrm{H_2}$$.",
+      "marks": "3",
+      "lines": 2
+    },
+    {
+      "t": "q",
+      "no": "5.",
+      "text": "Predict the output of the following Python code using `print(\"Computer\")`:",
+      "marks": "3"
+    },
+    {
+      "t": "code",
+      "lines": [
+        "for i in range(1, 4):",
+        "    print(\"Computer\", i)"
+      ]
+    },
+    {
+      "t": "section",
+      "text": "SECTION E"
+    },
+    {
+      "t": "title",
+      "text": "Case-based question:",
+      "marks": "(1 × 4 = 4)"
+    },
+    {
+      "t": "note",
+      "text": "Read the passage carefully and answer the questions that follow:"
+    },
+    {
+      "t": "passage",
+      "text": "A rectangular park is $$50\\text{ m}$$ long and $$34\\text{ m}$$ wide. A path $$3\\text{ m}$$ wide is constructed inside it along all four sides."
+    },
+    {
+      "t": "q",
+      "no": "6.",
+      "text": "Based on the above information, answer the following:",
+      "marks": "4"
+    },
+    {
+      "t": "sub",
+      "text": "(a) Find the area of the park in $$\\text{m}^2$$.",
+      "marks": "1"
+    },
+    {
+      "t": "sub",
+      "text": "(b) Find the area of the remaining inner portion.",
+      "marks": "1"
+    },
+    {
+      "t": "sub",
+      "text": "(c) Find the area of the path.",
+      "marks": "2"
+    },
+    {
+      "t": "title",
+      "text": "Optional blocks (Primary Maths / Poetry / Blank Space):",
+      "marks": ""
+    },
+    {
+      "t": "vmath",
+      "pairs": [
+        ["63", "−", "25"],
+        ["81", "−", "76"]
+      ]
+    },
+    {
+      "t": "poem",
+      "lines": [
+        "He stalks in his vivid stripes",
+        "The few steps of his cage"
+      ]
+    },
+    {
+      "t": "blank_space",
+      "twips": 600
+    }
+  ],
+  "warnings": [
+    "List any teacher mistakes, class/syllabus mismatches, duplicate sections, or marks mismatches detected by AI here."
+  ]
+}
